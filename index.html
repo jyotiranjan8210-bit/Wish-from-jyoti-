@@ -6,40 +6,39 @@
 <title>A New Year wish from Jyoti</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;background:linear-gradient(160deg,#10245c,#6b1d6e 60%,#c8305f);color:#fff;font:500 1.1rem/1.6 Quicksand,sans-serif;text-align:center}
-section{display:none;min-height:100vh;box-sizing:border-box;padding:1.5rem;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem}
+:root{--a:#ff3d7f;--b:#7b2ff7;--c:#00b4d8;--p:url(tall.jpg);--r:1134/1387;--n:.8176}
+body{margin:0;min-height:100vh;background:#0b0a2e;color:#fff;font:500 1.1rem/1.6 Quicksand,sans-serif;text-align:center}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 45%,#000a),#000b),var(--p) center/cover}
+section{display:none;position:relative;z-index:1;min-height:100vh;box-sizing:border-box;padding:1.5rem;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-shadow:0 2px 8px #0007}
 section.on{display:flex}
-h1{font:400 clamp(3rem,14vw,5rem)/1.2 "Great Vibes",cursive;color:#ffd97a;margin:0}
-.year{font:700 clamp(5rem,32vw,10rem)/1 Quicksand,sans-serif;text-shadow:0 0 30px #ffd97a}
-button,.btn,input{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:99px;padding:1rem 1.6rem}
-button,.btn{background:#ffd97a;color:#3a0f3f;cursor:pointer;display:inline-block}
-input{text-align:center;width:min(80vw,300px);color:#222;background:#fff}
-p{max-width:28em;margin:0}
-#pop{background:#fff;color:#3a0f3f;border-radius:1.5rem;padding:1.5rem;width:min(88vw,380px);animation:in .6s cubic-bezier(.2,1.5,.4,1)}
-#pop h1{color:#c8103e}
-@keyframes in{from{transform:scale(.3);opacity:0}}
-video,canvas{width:min(88vw,380px);border-radius:1rem}
-video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
-[hidden]{display:none!important}
-:root{--a:#ff3d7f;--b:#7b2ff7;--c:#00b4d8}
-body{background:linear-gradient(130deg,var(--a),var(--b),var(--c),var(--a)) fixed;background-size:300% 300%;animation:flow 10s ease infinite alternate}
-@keyframes flow{to{background-position:100% 100%}}
-section{position:relative;z-index:1;text-shadow:0 2px 8px #0007}
 section.on>*{animation:rise .8s backwards}
 section.on>:nth-child(2){animation-delay:.15s}section.on>:nth-child(3){animation-delay:.3s}section.on>:nth-child(n+4){animation-delay:.45s}
 @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.9)}}
-#pop,#pop h1{text-shadow:none}
-#msg span{display:inline-block;animation:word .6s backwards}
-@keyframes word{from{opacity:0;transform:translateY(14px) rotate(8deg);filter:blur(4px)}}
-button{box-shadow:0 8px 24px #0005}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-:root{--p:url(tall.jpg);--r:1134/1387;--n:.8176}
-@media(orientation:landscape){:root{--p:url(wide.jpg);--r:1672/941;--n:1.7768}}
-body{background:#0b0a2e;animation:none}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 45%,#000a),#000b),var(--p) center/cover}
+h1{font:400 clamp(3rem,14vw,5rem)/1.2 "Great Vibes",cursive;color:#ffd97a;margin:0}
+button,input{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:99px;padding:1rem 1.6rem}
+button{background:#ffd97a;color:#3a0f3f;cursor:pointer;box-shadow:0 8px 24px #0005}
+input{text-align:center;width:min(80vw,300px);color:#222;background:#fff}
+p{max-width:28em;margin:0}
 .hero{width:min(100%,calc(70vh*var(--n)));aspect-ratio:var(--r);background:var(--p) center/contain no-repeat;border-radius:1rem}
 #cover{padding:0 0 1.5rem;justify-content:flex-start}
 #cover p{padding:0 1rem}
+#pop{background:#fff;color:#3a0f3f;border-radius:1.5rem;padding:1.5rem;width:min(88vw,380px);text-shadow:none;animation:in .6s cubic-bezier(.2,1.5,.4,1)}
+#pop h1{color:#c8103e;text-shadow:none}
+@keyframes in{from{transform:scale(.3);opacity:0}}
+#msg span{display:inline-block;animation:word .6s backwards}
+@keyframes word{from{opacity:0;transform:translateY(14px) rotate(8deg);filter:blur(4px)}}
+video,canvas{width:min(88vw,380px);border-radius:1rem}
+video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.clock{width:9rem;height:9rem;border-radius:50%;border:5px solid #ffd97a;box-shadow:0 0 30px #ffd97a,inset 0 0 25px #ffd97a88;position:relative;background:#0b0a2ecc}
+.clock::before,.clock::after{content:"";position:absolute;left:calc(50% - 2px);bottom:50%;width:4px;background:#ffd97a;border-radius:4px;transform-origin:bottom;animation:spin 4s linear infinite}
+.clock::before{height:2.4rem;animation-duration:24s}
+.clock::after{height:3.4rem}
+@keyframes spin{to{rotate:360deg}}
+#name{animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 28px 6px #ffd97a}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -49,6 +48,7 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(160deg
   <button id="open">Open your surprise</button>
 </section>
 <section id="ask">
+  <div class="clock"></div>
   <h1>What’s your name?</h1>
   <input id="name" maxlength="24" placeholder="Type your name" aria-label="Your name">
   <button id="go">Show my wish</button>
@@ -135,6 +135,24 @@ $("share").onclick=()=>c.toBlob(async b=>{
   if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files})}catch(e){}}
   else{save();$("help").textContent="Card downloaded. Now share it from your gallery."}
 });
+
+const fw=document.createElement("canvas");fw.id="fw";document.body.prepend(fw);
+const f=fw.getContext("2d");let sparks=[];
+function size(){fw.width=innerWidth;fw.height=innerHeight}
+size();addEventListener("resize",size);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(()=>{
+    if(document.hidden)return;
+    const px=fw.width*(.1+Math.random()*.8),py=fw.height*(.05+Math.random()*.45),col=`hsl(${Math.random()*360} 100% 70%)`;
+    for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*3;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col})}
+  },900);
+  (function draw(){
+    f.clearRect(0,0,fw.width,fw.height);
+    sparks=sparks.filter(p=>p.life>0);
+    for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.03;p.life-=.015;f.globalAlpha=Math.max(p.life,0);f.fillStyle=p.col;f.beginPath();f.arc(p.x,p.y,2,0,7);f.fill()}
+    requestAnimationFrame(draw);
+  })();
+}
 </script>
 </body>
 </html>
