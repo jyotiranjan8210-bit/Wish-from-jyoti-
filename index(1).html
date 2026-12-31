@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New Year wish from Jyoti</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#10245c,#6b1d6e 60%,#c8305f);color:#fff;font:500 1.1rem/1.6 Quicksand,sans-serif;text-align:center}
+section{display:none;min-height:100vh;box-sizing:border-box;padding:1.5rem;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem}
+section.on{display:flex}
+h1{font:400 clamp(3rem,14vw,5rem)/1.2 "Great Vibes",cursive;color:#ffd97a;margin:0}
+.year{font:700 clamp(5rem,32vw,10rem)/1 Quicksand,sans-serif;text-shadow:0 0 30px #ffd97a}
+button,.btn,input{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:99px;padding:1rem 1.6rem}
+button,.btn{background:#ffd97a;color:#3a0f3f;cursor:pointer;display:inline-block}
+input{text-align:center;width:min(80vw,300px);color:#222;background:#fff}
+p{max-width:28em;margin:0}
+#pop{background:#fff;color:#3a0f3f;border-radius:1.5rem;padding:1.5rem;width:min(88vw,380px);animation:in .6s cubic-bezier(.2,1.5,.4,1)}
+#pop h1{color:#c8103e}
+@keyframes in{from{transform:scale(.3);opacity:0}}
+video,canvas{width:min(88vw,380px);border-radius:1rem}
+video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
+.fall{position:fixed;top:-2rem;pointer-events:none;animation:fall 6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section class="on" id="cover">
+  <h1>Happy New Year</h1><div class="year">2027</div>
+  <p>✨ New dreams, new joys, new beginnings ✨</p>
+  <p>It’s Jyoti. I want to wish you a happy New Year 💌</p>
+  <button id="open">Open your surprise</button>
+</section>
+<section id="ask">
+  <h1>What’s your name?</h1>
+  <input id="name" maxlength="24" placeholder="Type your name" aria-label="Your name">
+  <button id="go">Show my wish</button>
+</section>
+<section id="wish">
+  <div id="pop"><h1 id="hi"></h1><p id="msg"></p></div>
+  <button id="get">Get your Card 🎴</button>
+  <button id="again">Try another wish</button>
+</section>
+<section id="card">
+  <h1>Your card</h1>
+  <p id="help">Allow the camera to take a selfie. Your photo stays on your phone.</p>
+  <video id="video" autoplay playsinline muted hidden></video>
+  <button id="snap" hidden>Take selfie 📸</button>
+  <label class="btn">Use phone camera or gallery<input type="file" id="file" accept="image/*" capture="user" hidden></label>
+  <canvas id="c" width="1080" height="1350" hidden></canvas>
+  <div id="actions" hidden><button id="share">Share</button> <button id="save">Download</button></div>
+</section>
+<script>
+const WISHES=[
+"May 2027 bring you good health, happy days and reasons to smile.",
+"May every door you knock on this year open with good news.",
+"Wishing you peace in your heart and joy in your home all year.",
+"May your hard work shine and your dreams come closer every day.",
+"Here’s to new adventures, kind people and beautiful memories.",
+"May this year be gentle with you and generous with happiness.",
+"Wishing you courage to start, strength to continue and joy to celebrate.",
+"May your days be bright and your worries be small in 2027.",
+"May success find you, and may laughter never leave you.",
+"A new year, a fresh page. May you write a wonderful story."];
+const $=id=>document.getElementById(id), c=$("c"), x=c.getContext("2d");
+let who="", wish="", last=-1, stream;
+const show=id=>{document.querySelector("section.on").classList.remove("on");$(id).classList.add("on");scrollTo(0,0)};
+function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("video").hidden=$("snap").hidden=true}
+function confetti(){for(let i=0;i<30;i++){const e=document.createElement("span");e.className="fall";e.textContent=["🎉","✨","🎊","💖"][i%4];e.style.left=Math.random()*95+"vw";e.style.animationDelay=Math.random()*2+"s";document.body.append(e);setTimeout(()=>e.remove(),8500)}}
+function newWish(){
+  let n;do{n=Math.random()*WISHES.length|0}while(n===last);last=n;wish=WISHES[n];
+  $("hi").textContent="Dear "+who;$("msg").textContent=wish+" Happy New Year, "+who+"!";
+  show("wish");confetti();
+}
+$("open").onclick=()=>show("ask");
+$("go").onclick=()=>{who=$("name").value.trim();if(!who){$("name").focus();return}newWish()};
+$("name").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("again").onclick=()=>{$("name").value="";show("ask")};
+$("get").onclick=async()=>{
+  show("card");c.hidden=$("actions").hidden=true;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});$("video").srcObject=stream;$("video").hidden=$("snap").hidden=false}
+  catch(e){$("help").textContent="The camera didn’t open. Tap the button below to take or choose a photo."}
+};
+function lines(t,y){let l="";for(const w of t.split(" ")){if(x.measureText(l+w).width>880){x.fillText(l,540,y);y+=52;l=""}l+=w+" "}x.fillText(l,540,y)}
+async function make(src,w,h,mirror){
+  if(!w)return;
+  await document.fonts.load('100px "Great Vibes"');
+  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#10245c");g.addColorStop(.6,"#6b1d6e");g.addColorStop(1,"#c8305f");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.textAlign="center";x.fillStyle="#ffd97a";x.font='100px "Great Vibes",cursive';x.fillText("Happy New Year",540,140);
+  x.font="700 110px Quicksand,sans-serif";x.fillText("2027",540,260);
+  const s=Math.min(w,h);
+  x.save();x.beginPath();x.arc(540,620,310,0,7);x.clip();
+  if(mirror){x.translate(1080,0);x.scale(-1,1)}
+  x.drawImage(src,(w-s)/2,(h-s)/2,s,s,230,310,620,620);x.restore();
+  x.lineWidth=14;x.strokeStyle="#ffd97a";x.beginPath();x.arc(540,620,310,0,7);x.stroke();
+  x.font='90px "Great Vibes",cursive';x.fillText(who,540,1040,960);
+  x.fillStyle="#fff";x.font="500 36px Quicksand,sans-serif";lines(wish,1120);
+  x.fillText("With love, Jyoti 💌",540,1300);
+  stop();c.hidden=$("actions").hidden=false;c.scrollIntoView({behavior:"smooth"});
+}
+$("snap").onclick=()=>{const v=$("video");make(v,v.videoWidth,v.videoHeight,true)};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>make(i,i.width,i.height);i.src=URL.createObjectURL(f);e.target.value=""};
+function save(){const a=document.createElement("a");a.download="new-year-2027.png";a.href=c.toDataURL("image/png");a.click()}
+$("save").onclick=save;
+$("share").onclick=()=>c.toBlob(async b=>{
+  const files=[new File([b],"new-year-2027.png",{type:"image/png"})];
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files})}catch(e){}}
+  else{save();$("help").textContent="Card downloaded. Now share it from your gallery."}
+});
+</script>
+</body>
+</html>
