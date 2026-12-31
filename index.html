@@ -20,7 +20,7 @@ p{max-width:28em;margin:0}
 @keyframes in{from{transform:scale(.3);opacity:0}}
 video,canvas{width:min(88vw,380px);border-radius:1rem}
 video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
-.fall{position:fixed;top:-2rem;pointer-events:none;animation:fall 6s linear forwards}
+.fall{z-index:5;position:fixed;top:-2rem;pointer-events:none;animation:fall 6s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 [hidden]{display:none!important}
 :root{--a:#ff3d7f;--b:#7b2ff7;--c:#00b4d8}
@@ -88,7 +88,7 @@ function paint(){hue=(hue+70+Math.random()*220)%360;cols=[0,70,150].map(d=>`hsl(
 hue=Math.random()*360;paint();
 const show=id=>{document.querySelector("section.on").classList.remove("on");$(id).classList.add("on");scrollTo(0,0)};
 function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("video").hidden=$("snap").hidden=true}
-function confetti(){for(let i=0;i<30;i++){const e=document.createElement("span");e.className="fall";e.textContent=["🎉","✨","🎊","💖"][i%4];e.style.left=Math.random()*95+"vw";e.style.animationDelay=Math.random()*2+"s";document.body.append(e);setTimeout(()=>e.remove(),8500)}}
+function confetti(icons=["🎉","✨","🎊","💖"]){for(let i=0;i<30;i++){const e=document.createElement("span");e.className="fall";e.textContent=icons[i%4];e.style.left=Math.random()*95+"vw";e.style.animationDelay=Math.random()*2+"s";document.body.append(e);setTimeout(()=>e.remove(),8500)}}
 function newWish(){
   let n;do{n=Math.random()*WISHES.length|0}while(n===last);last=n;wish=WISHES[n];
   $("hi").textContent="Dear "+who;$("msg").replaceChildren(...(wish+" Happy New Year, "+who+"!").split(" ").flatMap((w,i)=>{const s=document.createElement("span");s.textContent=w;s.style.animationDelay=.5+i*.08+"s";return[s," "]}));
@@ -107,6 +107,11 @@ async function camera(){
 $("get").onclick=()=>{show("card");camera()};
 $("retry").onclick=camera;
 function lines(t,y){let l="";for(const w of t.split(" ")){if(x.measureText(l+w).width>880){x.fillText(l,540,y);y+=46;l=""}l+=w+" "}x.fillText(l,540,y)}
+function sticker(e,px,py,size,turn=0){x.save();x.translate(px,py);x.rotate(turn);x.font=size+"px sans-serif";x.textBaseline="middle";x.fillStyle="#fff";x.fillText(e,0,0);x.restore()}
+function decorate(){
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;if(Math.abs(Math.sin(a))>.85)continue;sticker(["🌸","🌺","🌼","🌹"][i%4],540+295*Math.cos(a),560+295*Math.sin(a),64,a)}
+  [["🎈",130,390,120,-.2],["🎈",950,390,120,.2],["🧸",135,750,130,-.15],["💐",945,750,130,.15],["💖",150,560,70,0],["💕",930,560,70,0],["🌷",95,110,90,-.5],["🌻",985,110,90,.5],["🌹",95,1245,80,.5],["🌹",985,1245,80,-.5],["✨",240,220,60,0],["✨",840,220,60,0]].forEach(s=>sticker(...s));
+}
 async function make(src,w,h,mirror){
   if(!w)return;
   await document.fonts.load('100px "Great Vibes"');
@@ -121,10 +126,11 @@ async function make(src,w,h,mirror){
   if(mirror){x.translate(1080,0);x.scale(-1,1)}
   x.drawImage(src,(w-s)/2,(h-s)/2,s,s,270,290,540,540);x.restore();
   x.lineWidth=14;x.beginPath();x.arc(540,560,270,0,7);x.stroke();
-  x.font='90px "Great Vibes",cursive';x.fillText(who,540,930,960);
+  decorate();
+  x.fillStyle="#ffd97a";x.font='90px "Great Vibes",cursive';x.fillText(who,540,930,960);
   x.fillStyle="#fff";x.font="500 34px Quicksand,sans-serif";lines(wish,1000);
   x.fillText("With love, Jyoti 💌",540,1295);x.shadowBlur=0;
-  stop();c.hidden=$("actions").hidden=false;c.scrollIntoView({behavior:"smooth"});
+  stop();c.hidden=$("actions").hidden=false;c.scrollIntoView({behavior:"smooth"});confetti(["🌸","💖","🌹","💕"]);
 }
 $("snap").onclick=()=>{const v=$("video");make(v,v.videoWidth,v.videoHeight,true)};
 function save(){const a=document.createElement("a");a.download="new-year-2027.png";a.href=c.toDataURL("image/png");a.click()}
