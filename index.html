@@ -26,9 +26,18 @@ p{max-width:28em;margin:0}
 #cover .box{width:min(100%,360px);box-sizing:border-box;padding:1.4rem;border:3px solid #ff2bd6;border-radius:1.2rem;background:#0b0a2ecc;animation:neonbox 2.5s ease-in-out infinite alternate}
 @keyframes neonbox{from{border-color:#ff2bd6;box-shadow:0 0 10px #ff2bd6,0 0 30px #ff2bd6,inset 0 0 15px #ff2bd6}to{border-color:#00e5ff;box-shadow:0 0 14px #00e5ff,0 0 44px #00e5ff,inset 0 0 20px #00e5ff}}
 #cover #open{box-shadow:0 0 12px #ffd97a,0 0 34px #ffd97a}
-#pop{background:#fff;color:#3a0f3f;border-radius:1.5rem;padding:1.5rem;width:min(88vw,380px);text-shadow:none;animation:in .6s cubic-bezier(.2,1.5,.4,1)}
-#pop h1{color:#c8103e;text-shadow:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+#pop{position:relative;box-sizing:border-box;width:min(88vw,380px);padding:1.5rem;border-radius:1.5rem;color:#fff;border:4px solid transparent;background:linear-gradient(#0d0830ee,#1a0b3fee) padding-box,conic-gradient(from var(--ang),#ff2bd6,#00e5ff,#ffd97a,#7b2ff7,#ff2bd6) border-box;animation:in .6s cubic-bezier(.2,1.5,.4,1),ring 3s linear infinite,aura 2s ease-in-out infinite alternate}
+section.on>#pop{animation:in .6s cubic-bezier(.2,1.5,.4,1),ring 3s linear infinite,aura 2s ease-in-out infinite alternate}
 @keyframes in{from{transform:scale(.3);opacity:0}}
+@keyframes ring{to{--ang:360deg}}
+@keyframes aura{from{box-shadow:0 0 12px #ff2bd6,0 0 30px #ff2bd688}to{box-shadow:0 0 18px #00e5ff,0 0 55px #00e5ffaa}}
+#pop h1{color:#fff;text-shadow:0 0 6px #fff,0 0 16px #ff2bd6,0 0 36px #ff2bd6}
+#msg{text-shadow:0 0 8px #00e5ffaa}
+#pop::before,#pop::after{content:"✨";position:absolute;font-size:2rem;animation:twinkle 1.4s ease-in-out infinite alternate}
+#pop::before{top:-1.2rem;left:-.4rem}
+#pop::after{content:"💖";bottom:-1.2rem;right:-.4rem;animation-delay:.7s}
+@keyframes twinkle{to{transform:scale(1.4) rotate(20deg);opacity:.6}}
 #msg span{display:inline-block;animation:word .6s backwards}
 @keyframes word{from{opacity:0;transform:translateY(14px) rotate(8deg);filter:blur(4px)}}
 video,canvas{width:min(88vw,380px);border-radius:1rem}
@@ -42,7 +51,7 @@ video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
 #name{animation:glow 1.5s ease-in-out infinite alternate}
 @keyframes glow{to{box-shadow:0 0 28px 6px #ffd97a}}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,#pop::before,#pop::after,section.on>#pop{animation:none!important}}
 </style>
 </head>
 <body>
