@@ -6,9 +6,9 @@
 <title>A New Year wish from Jyoti</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--a:#ff3d7f;--b:#7b2ff7;--c:#00b4d8;--p:url(tall.jpg);--r:1134/1387;--n:.8176}
+:root{--a:#ff3d7f;--b:#7b2ff7;--c:#00b4d8}
 body{margin:0;min-height:100vh;background:#0b0a2e;color:#fff;font:500 1.1rem/1.6 Quicksand,sans-serif;text-align:center}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 45%,#000a),#000b),var(--p) center/cover}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 45%,#000a),#000b),url(tall.jpg) center/cover}
 section{display:none;position:relative;z-index:1;min-height:100vh;box-sizing:border-box;padding:1.5rem;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-shadow:0 2px 8px #0007}
 section.on{display:flex}
 section.on>*{animation:rise .8s backwards}
@@ -19,9 +19,13 @@ button,input{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:99px;p
 button{background:#ffd97a;color:#3a0f3f;cursor:pointer;box-shadow:0 8px 24px #0005}
 input{text-align:center;width:min(80vw,300px);color:#222;background:#fff}
 p{max-width:28em;margin:0}
-.hero{width:min(100%,calc(70vh*var(--n)));aspect-ratio:var(--r);background:var(--p) center/contain no-repeat;border-radius:1rem}
-#cover{padding:0 0 1.5rem;justify-content:flex-start}
-#cover p{padding:0 1rem}
+#cover{gap:2rem;background:#07061fcc}
+#cover .neon{font:400 3.2rem/1.3 "Great Vibes",cursive;color:#fff;text-shadow:0 0 6px #fff,0 0 16px #ff2bd6,0 0 40px #ff2bd6;animation:flicker 3s infinite}
+.neon b{display:block;font:700 6rem/1.1 Quicksand,sans-serif;color:transparent;-webkit-text-stroke:3px #7ff6ff;text-shadow:0 0 12px #00e5ff,0 0 40px #00e5ff}
+@keyframes flicker{0%,18%,22%,62%,66%,100%{opacity:1}20%,64%{opacity:.35}}
+#cover .box{width:min(100%,360px);box-sizing:border-box;padding:1.4rem;border:3px solid #ff2bd6;border-radius:1.2rem;background:#0b0a2ecc;animation:neonbox 2.5s ease-in-out infinite alternate}
+@keyframes neonbox{from{border-color:#ff2bd6;box-shadow:0 0 10px #ff2bd6,0 0 30px #ff2bd6,inset 0 0 15px #ff2bd6}to{border-color:#00e5ff;box-shadow:0 0 14px #00e5ff,0 0 44px #00e5ff,inset 0 0 20px #00e5ff}}
+#cover #open{box-shadow:0 0 12px #ffd97a,0 0 34px #ffd97a}
 #pop{background:#fff;color:#3a0f3f;border-radius:1.5rem;padding:1.5rem;width:min(88vw,380px);text-shadow:none;animation:in .6s cubic-bezier(.2,1.5,.4,1)}
 #pop h1{color:#c8103e;text-shadow:none}
 @keyframes in{from{transform:scale(.3);opacity:0}}
@@ -43,8 +47,10 @@ video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
 </head>
 <body>
 <section class="on" id="cover">
-  <div class="hero" role="img" aria-label="Happy New Year 2027"></div>
-  <p>It’s Jyoti. I want to wish you a happy New Year 💌</p>
+  <div class="neon">Happy New Year<b>2027</b></div>
+  <div class="box">
+    <p>It’s Jyoti 💌<br>I made a little surprise just for you. May your New Year shine as bright as these lights ✨</p>
+  </div>
   <button id="open">Open your surprise</button>
 </section>
 <section id="ask">
