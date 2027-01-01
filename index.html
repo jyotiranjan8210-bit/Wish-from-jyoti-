@@ -27,7 +27,7 @@ p{max-width:28em;margin:0}
 @keyframes neonbox{from{border-color:#ff2bd6;box-shadow:0 0 10px #ff2bd6,0 0 30px #ff2bd6,inset 0 0 15px #ff2bd6}to{border-color:#00e5ff;box-shadow:0 0 14px #00e5ff,0 0 44px #00e5ff,inset 0 0 20px #00e5ff}}
 #cover #open{box-shadow:0 0 12px #ffd97a,0 0 34px #ffd97a}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
-#pop{position:relative;box-sizing:border-box;width:min(88vw,380px);padding:1.5rem;border-radius:1.5rem;color:#fff;border:4px solid transparent;background:linear-gradient(#0d0830ee,#1a0b3fee) padding-box,conic-gradient(from var(--ang),#ff2bd6,#00e5ff,#ffd97a,#7b2ff7,#ff2bd6) border-box;animation:in .6s cubic-bezier(.2,1.5,.4,1),ring 3s linear infinite,aura 2s ease-in-out infinite alternate}
+#pop{position:relative;box-sizing:border-box;width:min(88vw,380px);padding:1.5rem;border-radius:1.5rem;color:#fff;border:4px solid transparent;background:linear-gradient(#0d0830ee,#1a0b3fee) padding-box,conic-gradient(from var(--ang),#ff2bd6,#00e5ff,#ffd97a,#7b2ff7,#ff2bd6) border-box}
 section.on>#pop{animation:in .6s cubic-bezier(.2,1.5,.4,1),ring 3s linear infinite,aura 2s ease-in-out infinite alternate}
 @keyframes in{from{transform:scale(.3);opacity:0}}
 @keyframes ring{to{--ang:360deg}}
@@ -40,8 +40,7 @@ section.on>#pop{animation:in .6s cubic-bezier(.2,1.5,.4,1),ring 3s linear infini
 @keyframes twinkle{to{transform:scale(1.4) rotate(20deg);opacity:.6}}
 #msg span{display:inline-block;animation:word .6s backwards}
 @keyframes word{from{opacity:0;transform:translateY(14px) rotate(8deg);filter:blur(4px)}}
-video,canvas{width:min(88vw,380px);border-radius:1rem}
-video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
+canvas{width:min(88vw,380px);border-radius:1rem}
 #fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .clock{width:9rem;height:9rem;border-radius:50%;border:5px solid #ffd97a;box-shadow:0 0 30px #ffd97a,inset 0 0 25px #ffd97a88;position:relative;background:#0b0a2ecc}
 .clock::before,.clock::after{content:"";position:absolute;left:calc(50% - 2px);bottom:50%;width:4px;background:#ffd97a;border-radius:4px;transform-origin:bottom;animation:spin 4s linear infinite}
@@ -75,10 +74,9 @@ video{transform:scaleX(-1);aspect-ratio:1;object-fit:cover}
 </section>
 <section id="card">
   <h1>Your card</h1>
-  <p id="help">Allow the camera to take a selfie. Your photo stays on your phone.</p>
-  <video id="video" autoplay playsinline muted hidden></video>
-  <button id="snap" hidden>Take selfie 📸</button>
-  <button id="retry" hidden>Try camera again</button>
+  <p id="help">Take a selfie. Your photo stays on your phone.</p>
+  <button id="retry">Open camera 📸</button>
+  <input type="file" id="file" accept="image/*" capture="user" hidden>
   <canvas id="c" width="1080" height="1350" hidden></canvas>
   <div id="actions" hidden><button id="share">Share</button> <button id="save">Download</button></div>
 </section>
@@ -94,12 +92,11 @@ const WISHES=["May 2027 bring you healthy mornings, peaceful nights and countles
 "This New Year, may you give yourself the same kindness you give to others. Rest when you need to, dream as big as you like, and trust your own pace. Good things are on their way, and you truly deserve them all.",
 "May 2027 light up your life like fireworks across a midnight sky. May your goals come closer, your family stay safe, your smile stay bright, and every sunrise remind you that there is always another beautiful chance to begin again."];
 const $=id=>document.getElementById(id), c=$("c"), x=c.getContext("2d");
-let who="", wish="", last=-1, stream, hue=0;
+let who="", wish="", last=-1, hue=0;
 let cols=[];
 function paint(){hue=(hue+70+Math.random()*220)%360;cols=[0,70,150].map(d=>`hsl(${(hue+d)%360} 75% 42%)`);["--a","--b","--c"].forEach((k,i)=>document.documentElement.style.setProperty(k,cols[i]))}
 hue=Math.random()*360;paint();
 const show=id=>{document.querySelector("section.on").classList.remove("on");$(id).classList.add("on");scrollTo(0,0)};
-function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("video").hidden=$("snap").hidden=true}
 function newWish(){
   let n;do{n=Math.random()*WISHES.length|0}while(n===last);last=n;wish=WISHES[n];
   $("hi").textContent="Dear "+who;$("msg").replaceChildren(...(wish+" Happy New Year, "+who+"!").split(" ").flatMap((w,i)=>{const s=document.createElement("span");s.textContent=w;s.style.animationDelay=.5+i*.08+"s";return[s," "]}));
@@ -110,19 +107,20 @@ $("open").onclick=()=>show("ask");
 $("go").onclick=()=>{who=$("name").value.trim();if(!who){$("name").focus();return}newWish()};
 $("name").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("again").onclick=()=>{$("name").value="";show("ask")};
-async function camera(){
-  stop();c.hidden=$("actions").hidden=$("retry").hidden=true;
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});$("video").srcObject=stream;$("video").hidden=$("snap").hidden=false;$("help").textContent="Face a light, smile and tap Take selfie. Your photo stays on your phone."}
-  catch(e){$("help").textContent="Camera didn’t open. Allow camera access, or open this link in Chrome or Safari.";$("retry").hidden=false}
-}
-$("get").onclick=()=>{show("card");camera()};
+function camera(){$("file").click()}
+$("get").onclick=()=>{c.hidden=$("actions").hidden=true;show("card");camera()};
 $("retry").onclick=camera;
+$("file").onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const i=new Image();i.onload=()=>make(i,i.width,i.height);
+  i.src=URL.createObjectURL(file);e.target.value="";
+};
 function lines(t,y){let l="";for(const w of t.split(" ")){if(x.measureText(l+w).width>880){x.fillText(l,540,y);y+=46;l=""}l+=w+" "}x.fillText(l,540,y)}
 function sticker(e,px,py,size,turn=0){x.save();x.translate(px,py);x.rotate(turn);x.font=size+"px sans-serif";x.textBaseline="middle";x.fillStyle="#fff";x.fillText(e,0,0);x.restore()}
 function decorate(){
   [["🎈",130,420,110,-.15],["🎈",950,420,110,.15],["💖",140,700,64,-.2],["💖",940,700,64,.2],["✨",220,200,56,0],["✨",860,200,56,0]].forEach(s=>sticker(...s));
 }
-async function make(src,w,h,mirror){
+async function make(src,w,h){
   if(!w)return;
   await document.fonts.load('100px "Great Vibes"');
   const g=x.createLinearGradient(0,0,1080,1350);cols.forEach((k,i)=>g.addColorStop(i/2,k));
@@ -132,17 +130,14 @@ async function make(src,w,h,mirror){
   x.textAlign="center";x.shadowColor="#0008";x.shadowBlur=10;x.fillStyle="#ffd97a";x.font='100px "Great Vibes",cursive';x.fillText("Happy New Year",540,140);
   x.font="700 100px Quicksand,sans-serif";x.fillText("2027",540,250);
   const s=Math.min(w,h);
-  x.save();x.beginPath();x.rect(270,290,540,540);x.clip();
-  if(mirror){x.translate(1080,0);x.scale(-1,1)}
-  x.drawImage(src,(w-s)/2,(h-s)/2,s,s,270,290,540,540);x.restore();
+  x.drawImage(src,(w-s)/2,(h-s)/2,s,s,270,290,540,540);
   x.lineWidth=16;x.strokeRect(262,282,556,556);x.lineWidth=3;x.strokeRect(242,262,596,596);
   decorate();
   x.fillStyle="#ffd97a";x.font='90px "Great Vibes",cursive';x.fillText(who,540,930,960);
   x.fillStyle="#fff";x.font="500 34px Quicksand,sans-serif";lines(wish,1000);
   x.fillText("With love, Jyoti 💌",540,1295);x.shadowBlur=0;
-  stop();c.hidden=$("actions").hidden=false;c.scrollIntoView({behavior:"smooth"});
+  c.hidden=$("actions").hidden=false;c.scrollIntoView({behavior:"smooth"});
 }
-$("snap").onclick=()=>{const v=$("video");make(v,v.videoWidth,v.videoHeight,true)};
 function save(){const a=document.createElement("a");a.download="new-year-2027.png";a.href=c.toDataURL("image/png");a.click()}
 $("save").onclick=save;
 $("share").onclick=()=>c.toBlob(async b=>{
